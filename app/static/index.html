@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webtoon Translator — Self-Hosted Naver Reader</title>
+  <meta name="description" content="Private LAN reader and translator for Korean Naver Webtoons running on your local server.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Noto+Sans+KR:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css?v=1.0.0">
+</head>
+<body>
+  <header id="app-header" class="top-bar">
+    <div class="top-bar-inner">
+      <a href="/" class="brand" data-link>
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">Webtoon<span class="brand-muted">LAN</span></span>
+        <span id="app-version-badge" class="version-badge" title="App version">v1.0.0</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="/" class="nav-link" data-nav="library" data-link>Library</a>
+        <a href="/browse" class="nav-link" data-nav="browse" data-link>Browse Naver</a>
+        <a href="/settings" class="nav-link" data-nav="settings" data-link>Settings</a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="auth-pill-btn" class="auth-pill" type="button" title="Naver Account Connection">
+          <span class="auth-dot" aria-hidden="true"></span>
+          <span id="auth-pill-label">Naver: Checking...</span>
+        </button>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle light or dark paper theme" title="Toggle Light/Dark Paper">
+          <span id="theme-icon">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main"></main>
+
+  <div id="vnc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vnc-modal-title">
+    <div class="modal-card vnc-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="vnc-modal-title">Connect Naver Account</h2>
+          <p class="modal-subtitle">
+            Tip: Click the <strong>QR Code</strong> tab in Naver and scan with your Naver phone app — no password typing required.
+          </p>
+        </div>
+        <button id="vnc-cancel-btn" class="btn btn-secondary btn-sm" type="button">Cancel</button>
+      </div>
+
+      <div id="vnc-status-bar" class="vnc-status-bar">
+        <span id="vnc-status-text">Starting isolated Chromium session on the server...</span>
+        <span id="vnc-timer" class="vnc-timer"></span>
+      </div>
+
+      <div id="vnc-viewport" class="vnc-viewport" tabindex="0"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js?v=1.0.0"></script>
+</body>
+</html>

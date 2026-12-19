@@ -1,0 +1,19 @@
+# Local runtime data, certificates, SQLite DB, and translated cache
+data/
+
+# Local environment / API keys
+.env
+
+# Python / pytest artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local release archives
+*.zip
+*.tar.gz

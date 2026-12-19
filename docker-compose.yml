@@ -1,0 +1,44 @@
+services:
+  webtoon-translator:
+    build: .
+    container_name: webtoon-translator
+    expose:
+      - "8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - DATA_DIR=/data
+      - PORT=8080
+      # OCR: rapidocr ($0 unlimited local), hybrid (Cloud Vision up to cap, then rapidocr), or google_vision
+      - OCR_PROVIDER=rapidocr
+      # Translator: gemini (recommended) or google_translate
+      - TRANSLATOR_PROVIDER=gemini
+      - GEMINI_MODEL=gemini-3.5-flash-lite
+      - VISION_MONTHLY_CAP=950
+      - PREFETCH_COUNT=1
+      - MAX_CACHE_MB=2048
+      - LOGIN_TIMEOUT_SECONDS=180
+      # Optional: you can also configure all API keys in the web Settings page instead
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GOOGLE_VISION_API_KEY=${GOOGLE_VISION_API_KEY:-}
+      - GOOGLE_TRANSLATE_API_KEY=${GOOGLE_TRANSLATE_API_KEY:-}
+      - APP_SECRET_KEY=${APP_SECRET_KEY:-}
+    shm_size: "256m"
+    # Adjust mem_limit to match available RAM on your host.
+    mem_limit: "1024m"
+    restart: unless-stopped
+
+  proxy:
+    build: ./nginx
+    container_name: webtoon-translator-proxy
+    environment:
+      - HTTPS_PORT=${HTTPS_PORT:-443}
+    ports:
+      - "${HTTP_PORT:-80}:8080"
+      - "${HTTPS_PORT:-443}:8443"
+    volumes:
+      - ./data/certs:/certs:ro
+    depends_on:
+      - webtoon-translator
+    mem_limit: "64m"
+    restart: unless-stopped
